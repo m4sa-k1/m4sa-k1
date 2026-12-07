@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="m4sak1 — CODE &amp; PHOTO">
+  <defs>
+    <pattern id="dot-grid-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.065" />
+    </pattern>
+    <clipPath id="monolith-clip-dark">
+      <rect x="16" y="16" width="868" height="288" rx="32" ry="32" />
+    </clipPath>
+    <style>
+      .kicker {
+        font-family: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Yu Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        fill: #ffffff;
+        opacity: 0.82;
+      }
+      .meta {
+        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        fill: #ffffff;
+        opacity: 0.58;
+      }
+      .wordmark {
+        font-family: 'Arial Black', 'Hiragino Kaku Gothic StdN', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 112px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        fill: #ffffff;
+      }
+      .ghost {
+        font-family: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 1;
+        stroke-opacity: 0.07;
+      }
+      .jp-sub {
+        font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', -apple-system, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        fill: #ffffff;
+        opacity: 0.88;
+      }
+      .marquee {
+        animation: drift 26s linear infinite;
+      }
+      @keyframes drift {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-460px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Subtle dark dot canvas -->
+  <rect width="900" height="320" rx="20" fill="url(#dot-grid-dark)" />
+
+  <!-- Rounded #111111 Monolith with crisp hairline border -->
+  <g clip-path="url(#monolith-clip-dark)">
+    <rect x="16" y="16" width="868" height="288" rx="32" ry="32" fill="#111111" />
+
+    <!-- Subtle background marquee outline -->
+    <g class="marquee" aria-hidden="true">
+      <text x="20" y="140" class="ghost">PHOTO &amp; WEB — m4sak1 — PHOTO &amp; WEB — m4sak1 — PHOTO &amp; WEB</text>
+      <text x="-120" y="218" class="ghost">SNAP &amp; BUILD — m4sak1 — SNAP &amp; BUILD — m4sak1 — SNAP &amp; BUILD</text>
+    </g>
+
+    <!-- Top meta bar -->
+    <text x="52" y="58" class="kicker">CODE &amp; PHOTO</text>
+    <text x="848" y="58" text-anchor="end" class="meta">m4sak1.me</text>
+
+    <!-- Monumental Wordmark -->
+    <text x="450" y="196" text-anchor="middle" class="wordmark">m4sak1</text>
+
+    <!-- Bottom hairline & caption -->
+    <line x1="52" y1="244" x2="848" y2="244" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+    <text x="52" y="276" class="jp-sub">写真と、コードと、遊び心。</text>
+    <text x="848" y="276" text-anchor="end" class="meta">PHOTOGRAPHY &amp; CREATIVE WEB</text>
+  </g>
+  <rect x="16.5" y="16.5" width="867" height="287" rx="31.5" ry="31.5" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" />
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 184" width="900" height="184" role="img" aria-label="m4sak1.me footer">
+  <defs>
+    <clipPath id="footer-clip-light">
+      <rect x="0" y="0" width="900" height="184" rx="28" ry="28" />
+    </clipPath>
+    <style>
+      .domain {
+        font-family: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        fill: #ffffff;
+      }
+      .meta {
+        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Segoe UI', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        fill: #ffffff;
+        opacity: 0.56;
+      }
+      .wordmark {
+        font-family: 'Arial Black', 'Hiragino Kaku Gothic StdN', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 132px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        fill: #ffffff;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#footer-clip-light)">
+    <rect x="0" y="0" width="900" height="184" rx="28" ry="28" fill="#111111" />
+    <text x="40" y="42" class="domain">m4sak1.me</text>
+    <text x="860" y="42" text-anchor="end" class="meta">© 2026 m4sak1 · Photographs &amp; code by m4sak1</text>
+    <line x1="40" y1="62" x2="860" y2="62" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" />
+    <!-- Cropped monumental wordmark at bottom edge -->
+    <text x="450" y="196" text-anchor="middle" class="wordmark">m4sak1</text>
+  </g>
+</svg>

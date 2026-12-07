@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 136" width="900" height="136" role="img" aria-label="コードを動かすことと、写真を撮ることが好きです。やわらかい空気のまま、画面いっぱいに遊びます。">
+  <defs>
+    <pattern id="stmt-dot-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.06" />
+    </pattern>
+    <style>
+      .copy {
+        font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        fill: #f5f5f5;
+      }
+      .copy-sub {
+        font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        fill: #f5f5f5;
+        opacity: 0.62;
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="136" rx="16" fill="url(#stmt-dot-dark)" />
+
+  <line x1="24" y1="16" x2="876" y2="16" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <text x="450" y="60" text-anchor="middle" class="copy">コードを動かすことと、写真を撮ることが好きです。</text>
+  <text x="450" y="96" text-anchor="middle" class="copy-sub">やわらかい空気のまま、画面いっぱいに遊びます。</text>
+
+  <line x1="24" y1="120" x2="876" y2="120" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+</svg>
