@@ -1,4 +1,4 @@
-name: Update Profile Telemetry
+name: Update Profile
 
 on:
   schedule: # 03:00 JST every day
@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate M4-01 audio-optical deck SVGs
+      - name: Generate profile SVGs
         run: node scripts/generate.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -29,6 +29,6 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add assets/profile-dark.svg assets/profile-light.svg
-          if git commit -m "chore: update M4-01 profile deck svg"; then
+          if git commit -m "chore: update profile svg"; then
             git push
           fi

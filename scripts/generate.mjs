@@ -53,7 +53,7 @@ async function fetchUserData() {
     headers: {
       Authorization: `bearer ${GITHUB_TOKEN}`,
       "Content-Type": "application/json",
-      "User-Agent": "m4sa-k1-instrument-generator",
+      "User-Agent": "m4sa-k1-profile-generator",
     },
     body: JSON.stringify({
       query: GRAPHQL_QUERY,
@@ -143,7 +143,6 @@ function processStats(user) {
       pct: totalLangSize > 0 ? (l.size / totalLangSize) * 100 : 0,
     }));
 
-  // Place all 12 calendar months accurately at each 1st-of-month boundary (zero duplicates)
   const monthMarkers = [];
   allDays.forEach((d, idx) => {
     if (d.date.slice(8, 10) === "01") {
@@ -162,7 +161,6 @@ function processStats(user) {
     maxWeek,
     maxDay,
     activeDays,
-    activePct: Math.round((activeDays / Math.max(1, allDays.length)) * 100),
     longestStreak,
     totalRepos,
     totalStars,
@@ -172,133 +170,127 @@ function processStats(user) {
   };
 }
 
+// Strict Swiss / Braun palette: Black, White, Neutral Gray, Signal Orange (#ff4d00)
 const THEMES = {
   dark: {
     id: "dark",
-    chassisBg: "#0d0d10",
-    chassisBorder: "#24242b",
-    chassisInnerBorder: "#18181f",
-    screwFill: "#1c1c23",
-    screwStroke: "#2d2d37",
-    moduleBg: "#121217",
-    moduleBorder: "#23232c",
-    oledBg: "#070709",
-    oledBorder: "#24242f",
-    oledGrid: "#1a1a22",
-    hairline: "#23232c",
-    textPrimary: "#f5f5f7",
-    textSecondary: "#9494a3",
-    textMuted: "#585866",
+    bg: "#0a0a0a",
+    border: "#222222",
+    hairline: "#1e1e1e",
+    textPrimary: "#ffffff",
+    textSecondary: "#8a8a8a",
+    textMuted: "#525252",
     accent: "#ff4d00",
-    accentGlow: "#ff6a2b",
-    spokeBase: "#24242f",
-    spokeLow: "#525260",
-    spokeMid: "#c8c8d4",
+    // Polar dial
+    spokeZero: "#202020",
+    spokeLow: "#4a4a4a",
+    spokeMid: "#a3a3a3",
     spokeHigh: "#ffffff",
     spokePeak: "#ff4d00",
-    hubBg: "#0b0b0e",
-    hubRing: "#2c2c36",
-    ringGuide: "#1e1e27",
-    tickMajor: "#686878",
-    tickMinor: "#2a2a35",
-    waveStroke: "#f5f5f7",
-    waveGradTop: "#ff4d00",
-    waveGradBot: "#070709",
-    faderTrack: "#09090c",
-    faderTrackBorder: "#23232d",
-    faderCapBg: "#e4e4ec",
+    ringGuide: "#191919",
+    ringOuter: "#262626",
+    tickMajor: "#5c5c5c",
+    tickMinor: "#242424",
+    hubBg: "#0a0a0a",
+    hubRing: "#2a2a2a",
+    // Inset display
+    screenBg: "#050505",
+    screenBorder: "#1f1f1f",
+    screenGrid: "#161616",
+    waveLine: "#ffffff",
+    waveStem: "#2b2b2b",
+    // Faders (pure monochrome + orange on #1)
+    faderSlot: "#141414",
+    faderSlotBorder: "#262626",
+    faderFillTop: "#ff4d00",
+    faderFillOther: "#5c5c5c",
+    faderCapBg: "#f5f5f5",
     faderCapBorder: "#ffffff",
-    faderCapNotch: "#111116",
-    faderTick: "#2c2c38",
-    badgeBg: "#1a1a22",
-    badgeBorder: "#2e2e3a",
+    faderCapNotchTop: "#ff4d00",
+    faderCapNotchOther: "#0a0a0a",
+    faderTick: "#292929",
   },
   light: {
     id: "light",
-    chassisBg: "#f2f2ef",
-    chassisBorder: "#d4d4cf",
-    chassisInnerBorder: "#ffffff",
-    screwFill: "#e4e4e0",
-    screwStroke: "#c4c4be",
-    moduleBg: "#fafaf8",
-    moduleBorder: "#dcdcd6",
-    // Authentic OP-1 Field dark recessed OLED screen on light anodized aluminum!
-    oledBg: "#0e0e12",
-    oledBorder: "#27272e",
-    oledGrid: "#202028",
-    hairline: "#dcdcd6",
-    textPrimary: "#111114",
-    textSecondary: "#5e5e68",
-    textMuted: "#92929c",
+    bg: "#fafaf8",
+    border: "#dadad5",
+    hairline: "#e4e4df",
+    textPrimary: "#111111",
+    textSecondary: "#666662",
+    textMuted: "#9c9c96",
     accent: "#ff4d00",
-    accentGlow: "#ff6a2b",
-    spokeBase: "#dfdfd9",
-    spokeLow: "#a1a1aa",
-    spokeMid: "#3f3f46",
-    spokeHigh: "#111114",
+    // Polar dial
+    spokeZero: "#e4e4df",
+    spokeLow: "#b5b5af",
+    spokeMid: "#52524e",
+    spokeHigh: "#111111",
     spokePeak: "#ff4d00",
-    hubBg: "#ffffff",
-    hubRing: "#d4d4cf",
-    ringGuide: "#e5e5df",
-    tickMajor: "#71717a",
-    tickMinor: "#d4d4cf",
-    waveStroke: "#f5f5f7",
-    waveGradTop: "#ff4d00",
-    waveGradBot: "#0e0e12",
-    faderTrack: "#e5e5df",
-    faderTrackBorder: "#ccccC5",
-    faderCapBg: "#18181c",
-    faderCapBorder: "#09090b",
-    faderCapNotch: "#ffffff",
-    faderTick: "#ccccC5",
-    badgeBg: "#e8e8e3",
-    badgeBorder: "#d0d0c9",
+    ringGuide: "#ecece7",
+    ringOuter: "#d6d6d0",
+    tickMajor: "#85857f",
+    tickMinor: "#d8d8d2",
+    hubBg: "#fafaf8",
+    hubRing: "#d6d6d0",
+    // Inset display (matte black display recessed into light surface)
+    screenBg: "#111111",
+    screenBorder: "#111111",
+    screenGrid: "#222222",
+    waveLine: "#ffffff",
+    waveStem: "#333333",
+    // Faders
+    faderSlot: "#eaeae5",
+    faderSlotBorder: "#d2d2cc",
+    faderFillTop: "#ff4d00",
+    faderFillOther: "#262626",
+    faderCapBg: "#111111",
+    faderCapBorder: "#111111",
+    faderCapNotchTop: "#ff4d00",
+    faderCapNotchOther: "#ffffff",
+    faderTick: "#d4d4ce",
   },
 };
 
-function renderPolarDeck(stats, theme) {
-  const cx = 242;
-  const cy = 268;
-  const rInner = 64;
-  const rMaxBar = 132;
-  const rBezel = 142;
-  const rLabel = 155;
+function renderPolarPane(stats, theme) {
+  const cx = 230;
+  const cy = 278;
+  const rInner = 62;
+  const rMaxBar = 136;
+  const rBezel = 146;
+  const rLabel = 160;
   const parts = [];
 
-  // Concentric calibration / vinyl groove rings
-  for (const r of [60, 82, 104, 126, rBezel]) {
-    const dash = r === rBezel || r === 60 ? "" : ` stroke-dasharray="2 4"`;
+  // Subtle concentric scale rings
+  for (const r of [84, 108, 132]) {
     parts.push(
-      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${r === rBezel ? theme.hairline : theme.ringGuide}" stroke-width="${r === rBezel ? "1" : "0.8"}"${dash} />`
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${theme.ringGuide}" stroke-width="0.8" />`
     );
   }
+  parts.push(
+    `<circle cx="${cx}" cy="${cy}" r="${rBezel}" fill="none" stroke="${theme.ringOuter}" stroke-width="1" />`
+  );
 
-  // 72 precision lens-barrel ticks around outer bezel
+  // 72 crisp perimeter ticks
   for (let i = 0; i < 72; i++) {
     const rad = ((i * 5 - 90) * Math.PI) / 180;
     const isMajor = i % 6 === 0;
     const r0 = rBezel;
-    const r1 = rBezel + (isMajor ? 6 : 3);
-    const x1 = cx + Math.cos(rad) * r0;
-    const y1 = cy + Math.sin(rad) * r0;
-    const x2 = cx + Math.cos(rad) * r1;
-    const y2 = cy + Math.sin(rad) * r1;
+    const r1 = rBezel + (isMajor ? 5 : 2.5);
     parts.push(
-      `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? theme.tickMajor : theme.tickMinor}" stroke-width="${isMajor ? "1.2" : "0.8"}" />`
+      `<line x1="${(cx + Math.cos(rad) * r0).toFixed(1)}" y1="${(cy + Math.sin(rad) * r0).toFixed(1)}" x2="${(cx + Math.cos(rad) * r1).toFixed(1)}" y2="${(cy + Math.sin(rad) * r1).toFixed(1)}" stroke="${isMajor ? theme.tickMajor : theme.tickMinor}" stroke-width="${isMajor ? "1" : "0.7"}" />`
     );
   }
 
-  // Month labels engraved around bezel
+  // 12 calendar month labels
   for (const m of stats.monthMarkers) {
     const rad = (m.angleDeg * Math.PI) / 180;
     const lx = cx + Math.cos(rad) * rLabel;
     const ly = cy + Math.sin(rad) * rLabel + 3;
     parts.push(
-      `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="bezel-month">${m.label}</text>`
+      `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="dial-month">${m.label}</text>`
     );
   }
 
-  // 365 radial contribution spokes
+  // 365 radial bars (strict monochrome + signal orange for peaks)
   const n = stats.days.length;
   const logMax = Math.log1p(Math.max(10, stats.maxDay));
 
@@ -309,181 +301,145 @@ function renderPolarDeck(stats, theme) {
     const sin = Math.sin(rad);
 
     if (count <= 0) {
-      const x1 = cx + cos * rInner;
-      const y1 = cy + sin * rInner;
-      const x2 = cx + cos * (rInner + 3.5);
-      const y2 = cy + sin * (rInner + 3.5);
       parts.push(
-        `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${theme.spokeBase}" stroke-width="1.1" stroke-linecap="round" />`
+        `<line x1="${(cx + cos * rInner).toFixed(1)}" y1="${(cy + sin * rInner).toFixed(1)}" x2="${(cx + cos * (rInner + 3)).toFixed(1)}" y2="${(cy + sin * (rInner + 3)).toFixed(1)}" stroke="${theme.spokeZero}" stroke-width="1" />`
       );
     } else {
       const norm = Math.log1p(count) / logMax;
-      const len = 8 + Math.pow(norm, 1.35) * (rMaxBar - rInner - 8);
-      const x1 = cx + cos * rInner;
-      const y1 = cy + sin * rInner;
-      const x2 = cx + cos * (rInner + len);
-      const y2 = cy + sin * (rInner + len);
-
+      const len = 7 + Math.pow(norm, 1.38) * (rMaxBar - rInner - 7);
       let stroke = theme.spokeLow;
-      let width = 1.4;
+      let width = 1.3;
       if (norm >= 0.82) {
         stroke = theme.spokePeak;
-        width = 2.1;
-      } else if (norm >= 0.58) {
+        width = 2.0;
+      } else if (norm >= 0.56) {
         stroke = theme.spokeHigh;
-        width = 1.8;
-      } else if (norm >= 0.32) {
+        width = 1.65;
+      } else if (norm >= 0.30) {
         stroke = theme.spokeMid;
-        width = 1.55;
+        width = 1.45;
       }
       parts.push(
-        `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" />`
+        `<line x1="${(cx + cos * rInner).toFixed(1)}" y1="${(cy + sin * rInner).toFixed(1)}" x2="${(cx + cos * (rInner + len)).toFixed(1)}" y2="${(cy + sin * (rInner + len)).toFixed(1)}" stroke="${stroke}" stroke-width="${width}" />`
       );
     }
   }
 
-  // 12 o'clock alignment index triangle (marks today / year seam)
+  // Crisp 12 o'clock origin notch
   parts.push(
-    `<polygon points="${cx},${cy - rBezel + 1} ${cx - 4},${cy - rBezel - 6} ${cx + 4},${cy - rBezel - 6}" fill="${theme.accent}" />`
+    `<rect x="${cx - 1}" y="${cy - rBezel - 6}" width="2" height="7" fill="${theme.accent}" />`
   );
 
-  // Center vinyl / click-wheel hub
+  // Clean hub — minimal, breathable
   parts.push(
-    `<circle cx="${cx}" cy="${cy}" r="54" fill="${theme.hubBg}" stroke="${theme.hubRing}" stroke-width="1.2" />`
+    `<circle cx="${cx}" cy="${cy}" r="55" fill="${theme.hubBg}" stroke="${theme.hubRing}" stroke-width="1" />`
   );
   parts.push(
-    `<circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="${theme.ringGuide}" stroke-width="0.8" />`
+    `<text x="${cx}" y="${cy + 4}" text-anchor="middle" class="hub-num">${formatNum(stats.totalContributions)}</text>`
   );
   parts.push(
-    `<text x="${cx}" y="${cy - 12}" text-anchor="middle" class="hub-kicker">365D TOTAL</text>`
-  );
-  parts.push(
-    `<text x="${cx}" y="${cy + 13}" text-anchor="middle" class="hub-num">${formatNum(stats.totalContributions)}</text>`
-  );
-  parts.push(
-    `<text x="${cx}" y="${cy + 29}" text-anchor="middle" class="hub-sub">${stats.activeDays} ACTIVE DAYS</text>`
+    `<text x="${cx}" y="${cy + 21}" text-anchor="middle" class="hub-label">contributions</text>`
   );
 
   return `
-  <g aria-label="365-day radial contribution spectrogram">
-    <rect x="28" y="76" width="428" height="376" rx="16" fill="${theme.moduleBg}" stroke="${theme.moduleBorder}" stroke-width="1" />
-    <text x="46" y="100" class="mod-label">OPTICAL // 365D RADIAL</text>
-    <text x="438" y="100" text-anchor="end" class="mod-meta">ISO ${stats.totalContributions}</text>
+  <g aria-label="365-day contribution dial">
+    <text x="28" y="84" class="section-label">365 DAYS</text>
+    <text x="432" y="84" text-anchor="end" class="section-meta">${stats.activeDays} active · peak ${stats.maxDay}</text>
     ${parts.join("\n    ")}
-    <text x="46" y="438" class="mod-meta">f/1.4 · 1/365s</text>
-    <text x="438" y="438" text-anchor="end" class="mod-meta">PEAK ${stats.maxDay} / DAY</text>
   </g>`;
 }
 
-function buildSmoothPath(points, minY, maxY) {
-  if (points.length < 2) return "";
-  const clamp = (v) => Math.max(minY, Math.min(maxY, v));
-  let d = `M ${points[0][0].toFixed(1)},${points[0][1].toFixed(1)}`;
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[Math.max(0, i - 1)];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[Math.min(points.length - 1, i + 2)];
-    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const cp1y = clamp(p1[1] + (p2[1] - p0[1]) / 6);
-    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const cp2y = clamp(p2[1] - (p3[1] - p1[1]) / 6);
-    d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-  return d;
-}
+function renderWeeklyPane(stats, theme) {
+  // Right column starts at x = 460; pane covers x = 460..1000, y = 56..232
+  const sx = 488;
+  const sy = 98;
+  const sw = 484;
+  const sh = 110;
 
-function renderOledOscilloscope(stats, theme) {
-  const x = 472;
-  const y = 76;
-  const w = 500;
-  const h = 152;
+  const gx = sx + 18;
+  const gy = sy + 18;
+  const gw = sw - 36;
+  const gh = sh - 34;
 
-  const gx = x + 20;
-  const gy = y + 40;
-  const gw = w - 40;
-  const gh = 86;
-
-  // Build points from weeklyTotals
   const n = stats.weeklyTotals.length;
   let peakIdx = 0;
   const pts = stats.weeklyTotals.map((val, i) => {
     if (val >= stats.weeklyTotals[peakIdx]) peakIdx = i;
     const px = gx + (i / Math.max(1, n - 1)) * gw;
     const norm = Math.pow(val / stats.maxWeek, 0.78);
-    const py = gy + gh - norm * (gh - 8) - 2;
-    return [px, py];
+    const py = gy + gh - norm * (gh - 6);
+    return [px, py, val];
   });
 
-  const linePath = buildSmoothPath(pts, gy + 2, gy + gh - 1);
-  const areaPath =
-    `${linePath} L ${(gx + gw).toFixed(1)},${(gy + gh).toFixed(1)} L ${gx.toFixed(1)},${(gy + gh).toFixed(1)} Z`;
-
-  // Oscilloscope grid
-  const gridLines = [];
+  // Crisp oscilloscope grid
+  const grid = [];
   for (let r = 0; r <= 3; r++) {
     const ly = gy + (r / 3) * gh;
-    gridLines.push(
-      `<line x1="${gx}" y1="${ly.toFixed(1)}" x2="${gx + gw}" y2="${ly.toFixed(1)}" stroke="${theme.oledGrid}" stroke-width="0.9" stroke-dasharray="2 3" />`
+    grid.push(
+      `<line x1="${gx}" y1="${ly.toFixed(1)}" x2="${gx + gw}" y2="${ly.toFixed(1)}" stroke="${theme.screenGrid}" stroke-width="0.8" />`
     );
   }
-  for (let c = 0; c <= 8; c++) {
-    const lx = gx + (c / 8) * gw;
-    gridLines.push(
-      `<line x1="${lx.toFixed(1)}" y1="${gy}" x2="${lx.toFixed(1)}" y2="${gy + gh}" stroke="${theme.oledGrid}" stroke-width="0.9" stroke-dasharray="2 3" />`
+  for (let c = 0; c <= 12; c++) {
+    const lx = gx + (c / 12) * gw;
+    grid.push(
+      `<line x1="${lx.toFixed(1)}" y1="${gy}" x2="${lx.toFixed(1)}" y2="${gy + gh}" stroke="${theme.screenGrid}" stroke-width="0.8" />`
     );
   }
 
+  // Crisp hairline vertical stems under each weekly sample (no cheesy blur/glow gradient!)
+  const stems = pts
+    .map(([px, py], i) => {
+      const isPeak = i === peakIdx;
+      return `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(gy + gh).toFixed(1)}" stroke="${isPeak ? theme.accent : theme.waveStem}" stroke-width="${isPeak ? "1.6" : "1"}" />`;
+    })
+    .join("\n    ");
+
+  // Sharp polyline trace (hardware oscilloscope precision)
+  const polyPoints = pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(" ");
   const peakPt = pts[peakIdx] || [gx, gy];
-  const peakLabelAnchor = peakPt[0] > x + w - 120 ? "end" : "start";
-  const peakLabelX = peakLabelAnchor === "end" ? peakPt[0] - 9 : peakPt[0] + 9;
+
+  const peakAnchor = peakPt[0] > sx + sw - 90 ? "end" : "start";
+  const peakTextX = peakAnchor === "end" ? peakPt[0] - 8 : peakPt[0] + 8;
 
   return `
-  <g aria-label="OLED weekly cadence oscilloscope">
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${theme.oledBg}" stroke="${theme.oledBorder}" stroke-width="1.2" />
-    <text x="${x + 20}" y="${y + 24}" class="oled-label">CH.01 // CADENCE ENVELOPE</text>
-    <text x="${x + w - 20}" y="${y + 24}" text-anchor="end" class="oled-meta">STREAK ${stats.longestStreak}D · ACTIVE ${stats.activePct}%</text>
-    ${gridLines.join("\n    ")}
-    <path d="${areaPath}" fill="url(#oled-fill-${theme.id})" />
-    <path d="${linePath}" fill="none" stroke="${theme.waveStroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-    <line x1="${peakPt[0].toFixed(1)}" y1="${gy}" x2="${peakPt[0].toFixed(1)}" y2="${gy + gh}" stroke="${theme.accent}" stroke-width="1" stroke-dasharray="2 2" opacity="0.7" />
-    <circle cx="${peakPt[0].toFixed(1)}" cy="${peakPt[1].toFixed(1)}" r="4" fill="${theme.accent}" />
-    <circle cx="${peakPt[0].toFixed(1)}" cy="${peakPt[1].toFixed(1)}" r="8" fill="${theme.accent}" opacity="0.22" />
-    <text x="${peakLabelX.toFixed(1)}" y="${(peakPt[1] + 3).toFixed(1)}" text-anchor="${peakLabelAnchor}" class="oled-peak">PEAK ${formatNum(stats.maxWeek)}/WK</text>
-    <text x="${x + 20}" y="${y + h - 10}" class="oled-foot">53 WEEKS · CONTINUOUS WAVE</text>
-    <text x="${x + w - 20}" y="${y + h - 10}" text-anchor="end" class="oled-foot">SYNCED</text>
+  <g aria-label="Weekly contribution trace">
+    <text x="488" y="84" class="section-label">WEEKLY</text>
+    <text x="972" y="84" text-anchor="end" class="section-meta">53 weeks · peak ${formatNum(stats.maxWeek)}</text>
+    <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="6" fill="${theme.screenBg}" stroke="${theme.screenBorder}" stroke-width="1" />
+    ${grid.join("\n    ")}
+    ${stems}
+    <polyline points="${polyPoints}" fill="none" stroke="${theme.waveLine}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="${(peakPt[0] - 3).toFixed(1)}" y="${(peakPt[1] - 3).toFixed(1)}" width="6" height="6" fill="${theme.accent}" />
+    <text x="${peakTextX.toFixed(1)}" y="${(peakPt[1] + 3).toFixed(1)}" text-anchor="${peakAnchor}" class="screen-peak">${formatNum(stats.maxWeek)}</text>
   </g>`;
 }
 
-function renderMixerDeck(stats, theme) {
-  const x = 472;
-  const y = 242;
-  const w = 500;
-  const h = 152;
-
+function renderFaderPane(stats, theme) {
+  // Right column y = 232..424
+  const x = 488;
+  const w = 484;
   const langs = stats.top5Langs;
   const maxPct = Math.max(1, ...langs.map((l) => l.pct));
-  const colW = (w - 36) / Math.max(1, langs.length);
+  const colW = w / Math.max(1, langs.length);
 
-  const trackTop = y + 52;
-  const trackH = 66;
-  const trackW = 6;
+  const trackTop = 290;
+  const trackH = 84;
+  const trackW = 4;
 
   const channels = langs
     .map((lang, idx) => {
-      const cx = x + 18 + idx * colW + colW / 2;
-      // Scale fader travel nicely between 14% and 92% of track so visual hierarchy pops
-      const ratio = Math.min(1, Math.max(0.14, (lang.pct / maxPct) * 0.88 + 0.08));
+      const cx = x + idx * colW + colW / 2;
+      const isTop = idx === 0;
+      const ratio = Math.min(1, Math.max(0.12, (lang.pct / maxPct) * 0.88 + 0.08));
       const knobY = trackTop + trackH * (1 - ratio);
       const fillH = trackTop + trackH - knobY;
 
-      // Subtle tick marks beside the fader slot
       const ticks = [];
       for (let t = 0; t <= 4; t++) {
         const ty = trackTop + (t / 4) * trackH;
         ticks.push(
-          `<line x1="${(cx - 12).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(cx - 8).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${theme.faderTick}" stroke-width="0.9" />` +
-          `<line x1="${(cx + 8).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(cx + 12).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${theme.faderTick}" stroke-width="0.9" />`
+          `<line x1="${(cx - 14).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(cx - 9).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${theme.faderTick}" stroke-width="0.9" />` +
+          `<line x1="${(cx + 9).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(cx + 14).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${theme.faderTick}" stroke-width="0.9" />`
         );
       }
 
@@ -492,265 +448,174 @@ function renderMixerDeck(stats, theme) {
 
       return `
     <g>
-      <text x="${cx.toFixed(1)}" y="${y + 42}" text-anchor="middle" class="fader-pct">${lang.pct.toFixed(1)}%</text>
+      <text x="${cx.toFixed(1)}" y="279" text-anchor="middle" class="fader-pct">${lang.pct.toFixed(1)}%</text>
       ${ticks.join("")}
-      <rect x="${(cx - trackW / 2).toFixed(1)}" y="${trackTop}" width="${trackW}" height="${trackH}" rx="3" fill="${theme.faderTrack}" stroke="${theme.faderTrackBorder}" stroke-width="0.8" />
-      <rect x="${(cx - trackW / 2 + 1).toFixed(1)}" y="${knobY.toFixed(1)}" width="${trackW - 2}" height="${Math.max(2, fillH).toFixed(1)}" rx="2" fill="${lang.color}" />
-      <rect x="${(cx - 14).toFixed(1)}" y="${(knobY - 5.5).toFixed(1)}" width="28" height="11" rx="3" fill="${theme.faderCapBg}" stroke="${theme.faderCapBorder}" stroke-width="0.8" />
-      <line x1="${(cx - 8).toFixed(1)}" y1="${knobY.toFixed(1)}" x2="${(cx + 8).toFixed(1)}" y2="${knobY.toFixed(1)}" stroke="${theme.faderCapNotch}" stroke-width="1.3" stroke-linecap="round" />
-      <text x="${cx.toFixed(1)}" y="${y + h - 12.5}" text-anchor="middle" class="fader-name"><tspan fill="${lang.color}">●</tspan><tspan dx="3">${escapeXml(shortName)}</tspan></text>
+      <rect x="${(cx - trackW / 2).toFixed(1)}" y="${trackTop}" width="${trackW}" height="${trackH}" rx="1.5" fill="${theme.faderSlot}" stroke="${theme.faderSlotBorder}" stroke-width="0.7" />
+      <rect x="${(cx - trackW / 2).toFixed(1)}" y="${knobY.toFixed(1)}" width="${trackW}" height="${Math.max(2, fillH).toFixed(1)}" rx="1" fill="${lang.color}" />
+      <rect x="${(cx - 14).toFixed(1)}" y="${(knobY - 4.5).toFixed(1)}" width="28" height="9" rx="1.5" fill="${theme.faderCapBg}" stroke="${theme.faderCapBorder}" stroke-width="0.7" />
+      <line x1="${(cx - 8).toFixed(1)}" y1="${knobY.toFixed(1)}" x2="${(cx + 8).toFixed(1)}" y2="${knobY.toFixed(1)}" stroke="${theme.faderCapNotchOther}" stroke-width="1.5" />
+      <text x="${cx.toFixed(1)}" y="400" text-anchor="middle" class="fader-name"><tspan fill="${lang.color}">●</tspan><tspan dx="3">${escapeXml(shortName)}</tspan></text>
     </g>`;
     })
     .join("\n");
 
   return `
-  <g aria-label="Language mixer faders">
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${theme.moduleBg}" stroke="${theme.moduleBorder}" stroke-width="1" />
-    <text x="${x + 18}" y="${y + 22}" class="mod-label">MIXER // LANGUAGE EQ</text>
-    <text x="${x + w - 18}" y="${y + 22}" text-anchor="end" class="mod-meta">5-BAND MASTER</text>
+  <g aria-label="Language distribution faders">
+    <text x="488" y="256" class="section-label">LANGUAGES</text>
+    <text x="972" y="256" text-anchor="end" class="section-meta">top 5</text>
     ${channels}
   </g>`;
 }
 
-function renderTransportStrip(stats, theme) {
-  const x = 472;
-  const y = 408;
-  const w = 500;
-  const h = 44;
-  const cy = y + h / 2;
-
+function renderMetricsStrip(stats, theme) {
+  // Right column bottom strip y = 424..480 (clean Swiss hairline cells)
   return `
-  <g aria-label="Transport and repository telemetry">
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${theme.moduleBg}" stroke="${theme.moduleBorder}" stroke-width="1" />
-    <!-- Minimalist hardware transport icons -->
-    <g fill="${theme.textSecondary}">
-      <rect x="${x + 18}" y="${cy - 4.5}" width="1.8" height="9" rx="0.8" />
-      <polygon points="${x + 28},${cy - 4.5} ${x + 21},${cy} ${x + 28},${cy + 4.5}" />
-      <polygon points="${x + 41},${cy - 5} ${x + 49},${cy} ${x + 41},${cy + 5}" fill="${theme.accent}" />
-      <polygon points="${x + 61},${cy - 4.5} ${x + 68},${cy} ${x + 61},${cy + 4.5}" />
-      <rect x="${x + 69.5}" y="${cy - 4.5}" width="1.8" height="9" rx="0.8" />
-    </g>
-    <line x1="${x + 86}" y1="${y + 12}" x2="${x + 86}" y2="${y + h - 12}" stroke="${theme.hairline}" stroke-width="1" />
-    <text x="${x + 100}" y="${cy + 3.5}" class="transport-domain">m4sak1.me</text>
+  <g aria-label="Repository metrics">
+    <text x="488" y="446" class="metric-key">REPOS</text>
+    <text x="488" y="467" class="metric-val">${formatNum(stats.totalRepos)}</text>
 
-    <text x="${x + 276}" y="${cy + 3.5}" text-anchor="end" class="transport-key">REPOS</text>
-    <text x="${x + 284}" y="${cy + 3.5}" class="transport-val">${formatNum(stats.totalRepos)}</text>
+    <line x1="600" y1="436" x2="600" y2="470" stroke="${theme.hairline}" stroke-width="1" />
+    <text x="620" y="446" class="metric-key">STARS</text>
+    <text x="620" y="467" class="metric-val">${formatNum(stats.totalStars)}</text>
 
-    <text x="${x + 372}" y="${cy + 3.5}" text-anchor="end" class="transport-key">STARS</text>
-    <text x="${x + 380}" y="${cy + 3.5}" class="transport-val">${formatNum(stats.totalStars)}</text>
+    <line x1="724" y1="436" x2="724" y2="470" stroke="${theme.hairline}" stroke-width="1" />
+    <text x="744" y="446" class="metric-key">STREAK</text>
+    <text x="744" y="467" class="metric-val">${stats.longestStreak}d</text>
 
-    <text x="${x + 452}" y="${cy + 3.5}" text-anchor="end" class="transport-key">STREAK</text>
-    <text x="${x + 460}" y="${cy + 3.5}" class="transport-val">${stats.longestStreak}d</text>
+    <line x1="846" y1="436" x2="846" y2="470" stroke="${theme.hairline}" stroke-width="1" />
+    <text x="972" y="460" text-anchor="end" class="domain">m4sak1.me</text>
   </g>`;
 }
 
 function generateSvg(stats, theme) {
-  const polar = renderPolarDeck(stats, theme);
-  const oled = renderOledOscilloscope(stats, theme);
-  const mixer = renderMixerDeck(stats, theme);
-  const transport = renderTransportStrip(stats, theme);
+  const polar = renderPolarPane(stats, theme);
+  const weekly = renderWeeklyPane(stats, theme);
+  const faders = renderFaderPane(stats, theme);
+  const metrics = renderMetricsStrip(stats, theme);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-label="m4sak1 M4-01 Audio-Optical GitHub Instrument">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 488" width="1000" height="488" role="img" aria-label="m4sak1 GitHub Activity">
   <defs>
-    <linearGradient id="oled-fill-${theme.id}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${theme.waveGradTop}" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="${theme.waveGradBot}" stop-opacity="0.0" />
-    </linearGradient>
     <style>
       .wordmark {
-        font-family: 'Arial Black', 'Hiragino Kaku Gothic StdN', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-        font-size: 22px;
-        font-weight: 900;
+        font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 21px;
+        font-weight: 800;
         letter-spacing: -0.03em;
         fill: ${theme.textPrimary};
       }
-      .model-tag {
+      .top-date {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 9.5px;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        fill: ${theme.textPrimary};
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        fill: ${theme.textSecondary};
       }
-      .top-center {
+      .section-label {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: 0.22em;
-        fill: ${theme.textMuted};
-      }
-      .top-meta {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        fill: ${theme.textSecondary};
-      }
-      .rec-text {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 9.5px;
-        font-weight: 800;
         letter-spacing: 0.14em;
-        fill: ${theme.accent};
+        fill: ${theme.textPrimary};
       }
-      .mod-label {
+      .section-meta {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 9.5px;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        fill: ${theme.textSecondary};
-      }
-      .mod-meta {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 9px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
         fill: ${theme.textMuted};
       }
-      .bezel-month {
+      .dial-month {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
         font-size: 8px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        fill: ${theme.textMuted};
-      }
-      .hub-kicker {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 7.5px;
-        font-weight: 700;
-        letter-spacing: 0.16em;
+        font-weight: 600;
+        letter-spacing: 0.06em;
         fill: ${theme.textMuted};
       }
       .hub-num {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 24px;
-        font-weight: 800;
+        font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 26px;
+        font-weight: 700;
         letter-spacing: -0.03em;
         fill: ${theme.textPrimary};
       }
-      .hub-sub {
+      .hub-label {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 7.5px;
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        fill: ${theme.accent};
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        fill: ${theme.textMuted};
       }
-      .oled-label {
+      .screen-peak {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
         font-size: 9.5px;
         font-weight: 700;
-        letter-spacing: 0.14em;
-        fill: #d4d4df;
-      }
-      .oled-meta {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 9px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        fill: #848496;
-      }
-      .oled-peak {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        fill: ${theme.accentGlow};
-      }
-      .oled-foot {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 8.5px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        fill: #5f5f70;
+        fill: ${theme.accent};
       }
       .fader-pct {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 600;
         fill: ${theme.textSecondary};
       }
+      .fader-pct-top {
+        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        font-weight: 700;
+        fill: ${theme.accent};
+      }
       .fader-name {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
-        font-size: 10.5px;
-        font-weight: 700;
-        fill: ${theme.textPrimary};
-      }
-      .transport-domain {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
         font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
+        font-weight: 600;
         fill: ${theme.textPrimary};
       }
-      .transport-key {
+      .metric-key {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 8.5px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
         fill: ${theme.textMuted};
       }
-      .transport-val {
+      .metric-val {
+        font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        fill: ${theme.textPrimary};
+      }
+      .domain {
         font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
         font-size: 11.5px;
-        font-weight: 800;
-        fill: ${theme.textPrimary};
-      }
-      .serial {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 8.5px;
         font-weight: 600;
-        letter-spacing: 0.16em;
-        fill: ${theme.textMuted};
-      }
-      .led {
-        animation: blink 2.2s ease-in-out infinite;
-      }
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.28; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .led { animation: none; }
+        fill: ${theme.textPrimary};
       }
     </style>
   </defs>
 
-  <!-- Machined Hardware Chassis -->
-  <rect x="0.5" y="0.5" width="999" height="499" rx="24" fill="${theme.chassisBg}" stroke="${theme.chassisBorder}" stroke-width="1" />
-  <rect x="4.5" y="4.5" width="991" height="491" rx="20" fill="none" stroke="${theme.chassisInnerBorder}" stroke-width="0.9" />
+  <!-- Unified Flat Architectural Surface -->
+  <rect x="0.5" y="0.5" width="999" height="487" rx="12" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />
 
-  <!-- Corner Precision Hardware Mounts -->
-  <circle cx="16" cy="16" r="3" fill="${theme.screwFill}" stroke="${theme.screwStroke}" stroke-width="0.8" />
-  <circle cx="984" cy="16" r="3" fill="${theme.screwFill}" stroke="${theme.screwStroke}" stroke-width="0.8" />
-  <circle cx="16" cy="484" r="3" fill="${theme.screwFill}" stroke="${theme.screwStroke}" stroke-width="0.8" />
-  <circle cx="984" cy="484" r="3" fill="${theme.screwFill}" stroke="${theme.screwStroke}" stroke-width="0.8" />
+  <!-- Top Header Bar -->
+  <text x="28" y="34" class="wordmark">m4sak1</text>
+  <text x="972" y="32" text-anchor="end" class="top-date">${escapeXml(stats.dateWindow)}</text>
 
-  <!-- Top Bezel Bar -->
-  <rect x="28" y="25" width="52" height="20" rx="5" fill="${theme.badgeBg}" stroke="${theme.badgeBorder}" stroke-width="1" />
-  <text x="54" y="38.5" text-anchor="middle" class="model-tag">M4-01</text>
-  <text x="92" y="42" class="wordmark">m4sak1</text>
+  <!-- Swiss Architectural Grid Dividers -->
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="${theme.hairline}" stroke-width="1" />
+  <line x1="460" y1="56" x2="460" y2="488" stroke="${theme.hairline}" stroke-width="1" />
+  <line x1="460" y1="228" x2="1000" y2="228" stroke="${theme.hairline}" stroke-width="1" />
+  <line x1="460" y1="422" x2="1000" y2="422" stroke="${theme.hairline}" stroke-width="1" />
 
-  <text x="500" y="39" text-anchor="middle" class="top-center">CODE / PHOTO / SOUND</text>
-
-  <circle cx="776" cy="35" r="3.4" fill="${theme.accent}" class="led" />
-  <text x="786" y="38.5" class="rec-text">REC</text>
-  <text x="972" y="38.5" text-anchor="end" class="top-meta">${escapeXml(stats.dateWindow)}</text>
-  <line x1="28" y1="60" x2="972" y2="60" stroke="${theme.hairline}" stroke-width="1" />
-
-  <!-- Left Module: 365-Day Optical / Vinyl Radial Spectrogram -->
+  <!-- Left Pane: 365-Day Radial Dial -->
   ${polar}
 
-  <!-- Right Module A: Recessed OLED Cadence Oscilloscope -->
-  ${oled}
+  <!-- Right Top Pane: Weekly Oscilloscope Trace -->
+  ${weekly}
 
-  <!-- Right Module B: 5-Band Studio Language EQ Mixer -->
-  ${mixer}
+  <!-- Right Middle Pane: 5-Band Monochrome + Orange Faders -->
+  ${faders}
 
-  <!-- Right Module C: Transport & Telemetry Strip -->
-  ${transport}
-
-  <!-- Bottom Chassis Serial Engraving -->
-  <text x="32" y="479" class="serial">SN // M4SAK1-DECK-2026</text>
-  <text x="968" y="479" text-anchor="end" class="serial">AUDIO-OPTICAL CONTRIBUTION DECK · DAILY SYNC</text>
+  <!-- Right Bottom Pane: Clean Tabular Metrics -->
+  ${metrics}
 </svg>
 `;
 }
