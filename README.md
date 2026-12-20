@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg" />
-      <img alt="m4sak1 GitHub 3D Telemetry" src="./assets/profile-dark.svg" width="100%" />
+      <img alt="m4sak1 — M4-01 Audio-Optical Contribution Deck" src="./assets/profile-dark.svg" width="100%" />
     </picture>
   </a>
 </div>
