@@ -1,4 +1,4 @@
-name: GitHub-Profile-3D-Contrib
+name: Update Profile Telemetry
 
 on:
   schedule: # 03:00 JST every day
@@ -9,20 +9,26 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  generate:
     runs-on: ubuntu-latest
-    name: generate-github-profile-3d-contrib
     steps:
       - uses: actions/checkout@v4
-      - uses: yoshi389111/github-profile-3d-contrib@latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate custom 3D telemetry SVGs
+        run: node scripts/generate.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+
       - name: Commit & Push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A .
-          if git commit -m "chore: update 3d contrib graph"; then
+          git add assets/profile-dark.svg assets/profile-light.svg
+          if git commit -m "chore: update 3d telemetry svg"; then
             git push
           fi
