@@ -389,7 +389,7 @@
     <line x1="229.5" y1="340.0" x2="229.4" y2="351.2" stroke="#b5b5af" stroke-width="1.3" />
     <line x1="228.4" y1="340.0" x2="228.3" y2="343.0" stroke="#e4e4df" stroke-width="1" />
     <line x1="227.3" y1="339.9" x2="227.2" y2="342.9" stroke="#e4e4df" stroke-width="1" />
-    <line x1="226.3" y1="339.9" x2="225.2" y2="357.9" stroke="#b5b5af" stroke-width="1.3" />
+    <line x1="226.3" y1="339.9" x2="225.4" y2="354.9" stroke="#b5b5af" stroke-width="1.3" />
     <line x1="225.2" y1="339.8" x2="223.3" y2="364.4" stroke="#52524e" stroke-width="1.45" />
     <line x1="224.1" y1="339.7" x2="223.9" y2="342.7" stroke="#e4e4df" stroke-width="1" />
     <line x1="223.1" y1="339.6" x2="222.7" y2="342.6" stroke="#e4e4df" stroke-width="1" />
@@ -567,10 +567,10 @@
     <line x1="225.7" y1="216.1" x2="223.4" y2="182.3" stroke="#52524e" stroke-width="1.45" />
     <line x1="226.8" y1="216.1" x2="226.2" y2="204.8" stroke="#b5b5af" stroke-width="1.3" />
     <line x1="227.9" y1="216.0" x2="226.5" y2="174.9" stroke="#111111" stroke-width="1.65" />
-    <line x1="228.9" y1="216.0" x2="228.1" y2="169.3" stroke="#111111" stroke-width="1.65" />
+    <line x1="228.9" y1="216.0" x2="227.9" y2="156.9" stroke="#ff4d00" stroke-width="2" />
     <rect x="229" y="126" width="2" height="7" fill="#ff4d00" />
     <circle cx="230" cy="278" r="55" fill="#fafaf8" stroke="#d6d6d0" stroke-width="1" />
-    <text x="230" y="282" text-anchor="middle" class="hub-num">3,514</text>
+    <text x="230" y="282" text-anchor="middle" class="hub-num">3,551</text>
     <text x="230" y="299" text-anchor="middle" class="hub-label">contributions</text>
   </g>
 
@@ -623,7 +623,7 @@
     <line x1="704.2" y1="190.9" x2="704.2" y2="192.0" stroke="#333333" stroke-width="1" />
     <line x1="712.8" y1="122.0" x2="712.8" y2="192.0" stroke="#ff4d00" stroke-width="1.6" />
     <line x1="721.4" y1="192.0" x2="721.4" y2="192.0" stroke="#333333" stroke-width="1" />
-    <line x1="730.0" y1="187.1" x2="730.0" y2="192.0" stroke="#333333" stroke-width="1" />
+    <line x1="730.0" y1="187.4" x2="730.0" y2="192.0" stroke="#333333" stroke-width="1" />
     <line x1="738.6" y1="191.3" x2="738.6" y2="192.0" stroke="#333333" stroke-width="1" />
     <line x1="747.2" y1="173.8" x2="747.2" y2="192.0" stroke="#333333" stroke-width="1" />
     <line x1="755.8" y1="174.8" x2="755.8" y2="192.0" stroke="#333333" stroke-width="1" />
@@ -649,8 +649,8 @@
     <line x1="928.2" y1="158.3" x2="928.2" y2="192.0" stroke="#333333" stroke-width="1" />
     <line x1="936.8" y1="154.4" x2="936.8" y2="192.0" stroke="#333333" stroke-width="1" />
     <line x1="945.4" y1="148.7" x2="945.4" y2="192.0" stroke="#333333" stroke-width="1" />
-    <line x1="954.0" y1="182.1" x2="954.0" y2="192.0" stroke="#333333" stroke-width="1" />
-    <polyline points="506.0,188.0 514.6,192.0 523.2,191.3 531.8,183.1 540.5,163.9 549.1,177.1 557.7,181.6 566.3,183.8 574.9,182.6 583.5,187.7 592.2,185.7 600.8,192.0 609.4,189.3 618.0,185.1 626.6,190.4 635.2,188.0 643.8,174.8 652.5,177.8 661.1,172.2 669.7,189.3 678.3,169.8 686.9,186.0 695.5,192.0 704.2,190.9 712.8,122.0 721.4,192.0 730.0,187.1 738.6,191.3 747.2,173.8 755.8,174.8 764.5,189.7 773.1,177.3 781.7,176.9 790.3,168.5 798.9,176.9 807.5,170.8 816.2,176.3 824.8,147.5 833.4,180.5 842.0,192.0 850.6,186.5 859.2,173.6 867.8,167.2 876.5,165.2 885.1,175.6 893.7,161.1 902.3,162.5 910.9,149.2 919.5,154.3 928.2,158.3 936.8,154.4 945.4,148.7 954.0,182.1" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+    <line x1="954.0" y1="173.8" x2="954.0" y2="192.0" stroke="#333333" stroke-width="1" />
+    <polyline points="506.0,188.0 514.6,192.0 523.2,191.3 531.8,183.1 540.5,163.9 549.1,177.1 557.7,181.6 566.3,183.8 574.9,182.6 583.5,187.7 592.2,185.7 600.8,192.0 609.4,189.3 618.0,185.1 626.6,190.4 635.2,188.0 643.8,174.8 652.5,177.8 661.1,172.2 669.7,189.3 678.3,169.8 686.9,186.0 695.5,192.0 704.2,190.9 712.8,122.0 721.4,192.0 730.0,187.4 738.6,191.3 747.2,173.8 755.8,174.8 764.5,189.7 773.1,177.3 781.7,176.9 790.3,168.5 798.9,176.9 807.5,170.8 816.2,176.3 824.8,147.5 833.4,180.5 842.0,192.0 850.6,186.5 859.2,173.6 867.8,167.2 876.5,165.2 885.1,175.6 893.7,161.1 902.3,162.5 910.9,149.2 919.5,154.3 928.2,158.3 936.8,154.4 945.4,148.7 954.0,173.8" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
     <rect x="709.8" y="119.0" width="6" height="6" fill="#ff4d00" />
     <text x="720.8" y="125.0" text-anchor="start" class="screen-peak">393</text>
   </g>
@@ -662,7 +662,7 @@
     <text x="972" y="256" text-anchor="end" class="section-meta">top 5</text>
     
     <g>
-      <text x="536.4" y="279" text-anchor="middle" class="fader-pct">64.9%</text>
+      <text x="536.4" y="279" text-anchor="middle" class="fader-pct">65.0%</text>
       <line x1="522.4" y1="290.0" x2="527.4" y2="290.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="545.4" y1="290.0" x2="550.4" y2="290.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="522.4" y1="311.0" x2="527.4" y2="311.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="545.4" y1="311.0" x2="550.4" y2="311.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="522.4" y1="332.0" x2="527.4" y2="332.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="545.4" y1="332.0" x2="550.4" y2="332.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="522.4" y1="353.0" x2="527.4" y2="353.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="545.4" y1="353.0" x2="550.4" y2="353.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="522.4" y1="374.0" x2="527.4" y2="374.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="545.4" y1="374.0" x2="550.4" y2="374.0" stroke="#d4d4ce" stroke-width="0.9" />
       <rect x="534.4" y="290" width="4" height="84" rx="1.5" fill="#eaeae5" stroke="#d2d2cc" stroke-width="0.7" />
       <rect x="534.4" y="293.4" width="4" height="80.6" rx="1" fill="#A97BFF" />
@@ -672,7 +672,7 @@
     </g>
 
     <g>
-      <text x="633.2" y="279" text-anchor="middle" class="fader-pct">11.5%</text>
+      <text x="633.2" y="279" text-anchor="middle" class="fader-pct">11.6%</text>
       <line x1="619.2" y1="290.0" x2="624.2" y2="290.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="642.2" y1="290.0" x2="647.2" y2="290.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="619.2" y1="311.0" x2="624.2" y2="311.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="642.2" y1="311.0" x2="647.2" y2="311.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="619.2" y1="332.0" x2="624.2" y2="332.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="642.2" y1="332.0" x2="647.2" y2="332.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="619.2" y1="353.0" x2="624.2" y2="353.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="642.2" y1="353.0" x2="647.2" y2="353.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="619.2" y1="374.0" x2="624.2" y2="374.0" stroke="#d4d4ce" stroke-width="0.9" /><line x1="642.2" y1="374.0" x2="647.2" y2="374.0" stroke="#d4d4ce" stroke-width="0.9" />
       <rect x="631.2" y="290" width="4" height="84" rx="1.5" fill="#eaeae5" stroke="#d2d2cc" stroke-width="0.7" />
       <rect x="631.2" y="354.1" width="4" height="19.9" rx="1" fill="#dea584" />
@@ -716,7 +716,7 @@
   
   <g aria-label="Repository metrics">
     <text x="488" y="446" class="metric-key">REPOS</text>
-    <text x="488" y="467" class="metric-val">21</text>
+    <text x="488" y="467" class="metric-val">20</text>
 
     <line x1="600" y1="436" x2="600" y2="470" stroke="#e4e4df" stroke-width="1" />
     <text x="620" y="446" class="metric-key">STARS</text>
